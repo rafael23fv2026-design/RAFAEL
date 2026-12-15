@@ -1,0 +1,2 @@
+NOT VERIFIED
+Alasan: Belum ada persetujuan eksplisit publikasi public + GitHub Pages dari pemilik/kelompok, dan belum ada deploy/tes URL tanpa login.

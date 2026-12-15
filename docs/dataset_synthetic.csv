@@ -1,0 +1,31 @@
+id,nama_lokasi,konsentrasi_a,konsentrasi_b,lokasi_kategori,durasi_paparan_jam,indeks_paparan_gabungan,kategori_risiko,kelompok_rentan,status,data_origin,seed
+1,Titik-industri-1,500.00,300.00,industri,24.00,100.00,sangat tinggi,1000,VALID,SYNTHETIC,42
+2,Titik-industri-2,345.93,238.69,industri,12.26,62.73,tinggi,96,VALID,SYNTHETIC,42
+3,Titik-industri-3,323.14,164.56,industri,13.60,58.20,tinggi,282,VALID,SYNTHETIC,42
+4,Titik-industri-4,298.75,158.58,industri,13.63,56.55,tinggi,171,VALID,SYNTHETIC,42
+5,Titik-industri-5,367.43,220.76,industri,16.95,72.08,tinggi,56,VALID,SYNTHETIC,42
+6,Titik-industri-6,253.43,158.11,industri,12.04,50.93,sedang,148,VALID,SYNTHETIC,42
+7,Titik-industri-7,263.53,194.49,industri,14.87,60.36,tinggi,44,VALID,SYNTHETIC,42
+8,Titik-industri-8,390.55,300.00,industri,13.93,73.55,tinggi,245,VALID,SYNTHETIC,42
+9,Titik-jalan-1,312.87,196.28,jalan,9.59,51.98,sedang,231,VALID,SYNTHETIC,42
+10,Titik-jalan-2,295.02,167.76,jalan,13.84,57.56,sedang,168,VALID,SYNTHETIC,42
+11,Titik-jalan-9,250.00,140.00,jalan,10.00,45.00,sedang,300,VALID,SYNTHETIC,42
+12,Titik-jalan-10,250.00,140.00,jalan,10.00,45.00,sedang,300,VALID,SYNTHETIC,42
+13,Titik-jalan-5,294.99,103.40,jalan,9.36,42.87,sedang,219,VALID,SYNTHETIC,42
+14,Titik-jalan-6,277.57,172.36,jalan,4.11,36.80,sedang,350,VALID,SYNTHETIC,42
+15,Titik-jalan-7,186.36,167.82,jalan,5.96,35.72,rendah,202,VALID,SYNTHETIC,42
+16,Titik-jalan-8,201.49,90.23,jalan,7.53,33.28,rendah,192,VALID,SYNTHETIC,42
+17,Titik-permukiman-1,116.40,83.00,permukiman,11.46,36.61,sedang,45,VALID,SYNTHETIC,42
+18,Titik-permukiman-2,169.28,95.51,permukiman,11.80,41.01,rendah,642,VALID,SYNTHETIC,42
+19,Titik-permukiman-3,163.23,118.32,permukiman,14.42,48.06,sedang,358,VALID,SYNTHETIC,42
+20,Titik-permukiman-4,147.50,81.75,permukiman,9.12,33.19,rendah,549,VALID,SYNTHETIC,42
+21,Titik-permukiman-5,174.08,92.54,permukiman,13.14,43.79,sedang,326,VALID,SYNTHETIC,42
+22,Titik-permukiman-6,43.83,111.30,permukiman,9.31,30.86,rendah,342,VALID,SYNTHETIC,42
+23,Titik-permukiman-7,144.19,113.48,permukiman,11.64,40.92,sedang,518,VALID,SYNTHETIC,42
+24,Titik-permukiman-8,162.86,64.02,permukiman,6.93,27.92,rendah,585,VALID,SYNTHETIC,42
+25,Titik-taman-5,0.00,0.00,taman,0.00,0.00,sangat rendah,0,VALID,SYNTHETIC,42
+26,Titik-taman-2,46.80,23.79,taman,5.89,16.59,rendah,0,VALID,SYNTHETIC,42
+27,Titik-taman-3,61.21,85.68,taman,3.93,18.39,rendah,224,VALID,SYNTHETIC,42
+28,Titik-taman-4,93.96,33.18,taman,1.35,10.28,rendah,148,VALID,SYNTHETIC,42
+29,Titik-taman-5,69.61,72.81,taman,2.92,15.63,sangat rendah,26,VALID,SYNTHETIC,42
+30,Titik-taman-6,77.34,66.62,taman,0.22,9.88,sangat rendah,6,VALID,SYNTHETIC,42

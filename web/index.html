@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K14 Demo - Pemantauan Polusi Udara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">UAS Algoritma Pemrograman • K14 • Data sintetis</p>
+    <h1>Pemantauan Polusi Udara dan Analisis Risiko</h1>
+    <p class="lead">Demo web statis (HTML/CSS/JS) yang mencerminkan spesifikasi C++17. Bukan eksekusi binary C++ dan bukan backend. Rumus: <code>S = 0.50*M1 + 0.50*M2</code>.</p>
+    <p class="warn">Semua data fiktif/simulasi (seed 42, 30 record). Bukan data sensor nyata, bukan standar kualitas udara, bukan diagnosis/rekomendasi.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel grid2">
+      <div>
+        <h2>Dataset</h2>
+        <p id="meta" class="muted">Memuat...</p>
+        <div class="actions">
+          <button id="btnLoad">Muat ulang dataset</button>
+          <button id="btnReset" class="secondary">Reset ke 30 data asli</button>
+        </div>
+        <label class="fileLabel">Muat CSV lokal
+          <input id="fileCsv" type="file" accept=".csv,text/csv">
+        </label>
+        <p class="muted small">Validasi: ID unik, rentang, kategori, status. <code>DATA_INCOMPLETE</code>/ <code>INVALID</code> tidak masuk ranking.</p>
+      </div>
+      <div>
+        <h2>Ringkasan</h2>
+        <div id="summary" class="summary"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Cari / Filter</h2>
+      <div class="filters">
+        <label>ID (Linear Search)
+          <input id="qId" type="number" min="1" placeholder="mis. 1">
+        </label>
+        <label>Nama lokasi
+          <input id="qNama" type="text" placeholder="mis. Titik-industri-1">
+        </label>
+        <label>Status
+          <select id="qStatus">
+            <option value="ALL">Semua</option>
+            <option value="VALID">VALID</option>
+            <option value="DATA_INCOMPLETE">DATA_INCOMPLETE</option>
+            <option value="INVALID">INVALID</option>
+          </select>
+        </label>
+        <div class="actions alignEnd">
+          <button id="btnFindId">Cari ID</button>
+          <button id="btnFindNama" class="secondary">Cari Nama</button>
+        </div>
+      </div>
+      <p id="searchInfo" class="muted small"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Tambah / Ubah Record (simulasi CRUD)</h2>
+      <form id="form" class="form">
+        <label>ID<input name="id" type="number" required></label>
+        <label>Nama lokasi<input name="nama_lokasi" type="text" required></label>
+        <label>Konsentrasi A (0-500)<input name="konsentrasi_a" type="number" step="0.01" min="0" max="500" required></label>
+        <label>Konsentrasi B (0-300)<input name="konsentrasi_b" type="number" step="0.01" min="0" max="300" required></label>
+        <label>Lokasi kategori
+          <select name="lokasi_kategori">
+            <option value="jalan">jalan (75)</option>
+            <option value="industri">industri (100)</option>
+            <option value="permukiman">permukiman (60)</option>
+            <option value="taman">taman (25)</option>
+          </select>
+        </label>
+        <label>Durasi paparan jam (0-24)<input name="durasi_paparan_jam" type="number" step="0.01" min="0" max="24" required></label>
+        <label>Indeks paparan gabungan<input name="indeks_paparan_gabungan" type="number" step="0.01" min="0" max="100" placeholder="otomatis jika kosong"></label>
+        <label>Kategori risiko
+          <select name="kategori_risiko">
+            <option value="sangat rendah">sangat rendah (0)</option>
+            <option value="rendah">rendah (25)</option>
+            <option value="sedang">sedang (50)</option>
+            <option value="tinggi">tinggi (75)</option>
+            <option value="sangat tinggi">sangat tinggi (100)</option>
+          </select>
+        </label>
+        <label>Kelompok rentan (0-1000)<input name="kelompok_rentan" type="number" step="1" min="0" max="1000" required></label>
+        <label>Status
+          <select name="status">
+            <option value="AUTO">AUTO (dari validasi)</option>
+            <option value="VALID">VALID</option>
+            <option value="DATA_INCOMPLETE">DATA_INCOMPLETE</option>
+            <option value="INVALID">INVALID</option>
+          </select>
+        </label>
+        <div class="actions formActions">
+          <button type="submit">Tambah/Update by ID</button>
+          <button type="button" id="btnDelete" class="danger">Hapus by ID</button>
+          <button type="button" id="btnClear" class="secondary">Bersihkan form</button>
+        </div>
+      </form>
+      <p id="formMsg" class="muted small"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Data (30 sintetis)</h2>
+      <div class="tableWrap"><table id="dataTable"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Ranking VALID (Selection Sort manual)</h2>
+      <p class="muted small">Tie-break: S desc, M1 desc, ID asc. Menampilkan comparisons/swaps dari implementasi sort JS manual.</p>
+      <div class="tableWrap"><table id="rankTable"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Catatan Audit</h2>
+      <ul class="muted small">
+        <li>Implementasi utama/wajib: C++17 console di <code>src/</code> (dijalankan di Codespaces).</li>
+        <li>Demo ini statis (GitHub Pages). JS dipakai agar dosen bisa mencoba fungsi utama via URL.</li>
+        <li>Parity C++ vs web didokumentasikan di <code>TEST_PARITY.md</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
