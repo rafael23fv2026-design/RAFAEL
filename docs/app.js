@@ -130,13 +130,11 @@ function renderSummary() {
   const rank = computeRanking(rows.filter(r=>r.status==='VALID'));
   const top = rank.rows[0];
   $('summary').innerHTML = `
-    <div class="stat"><b>${rows.length}</b>Total record</div>
-    <div class="stat"><b>${valid}</b>VALID (diranking)</div>
-    <div class="stat"><b>${incomplete}</b>DATA_INCOMPLETE</div>
-    <div class="stat"><b>${invalid}</b>INVALID</div>
-    <div class="stat"><b>${rank.comparisons}/${rank.swaps}</b>Comparisons/Swaps</div>
-    <div class="stat"><b>${top?('#'+top.id+' '+fmt2(top.s)):'-'}</b>Top-1 (S)</div>`;
-  $('meta').textContent = `Dataset aktif: ${rows.length} record. VALID=${valid}, DATA_INCOMPLETE=${incomplete}, INVALID=${invalid}. Seed baseline 42, data sintetis.`;
+    <div class="stat"><b>${rows.length}</b><span>Total record</span></div>
+    <div class="stat"><b>${valid}</b><span>VALID (diranking)</span></div>
+    <div class="stat"><b>${incomplete}</b><span>DATA_INCOMPLETE</span></div>
+    <div class="stat"><b>${invalid}</b><span>INVALID</span></div>
+    <div class="stat" style="grid-column:1/-1"><b>${top?fmt2(top.s):'-'}</b><span>Top S: ${top?`${escapeHtml(top.nama_lokasi)} (ID ${top.id})`:'-'}</span></div>`;
   return rank;
 }
 
@@ -178,13 +176,16 @@ function renderTable() {
 }
 
 function renderRanking(rank) {
+  const safeRank = (rank && Array.isArray(rank.rows)) ? rank : computeRanking(rows.filter(r=>r.status==='VALID'));
   const cols = ['rank','id','nama_lokasi','skorA','skorB','skorLokasi','skorDurasi','skorPaparan','skorRisiko','skorRentan','m1','m2','s'];
   let html = '<thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
-  rank.rows.forEach((r,i)=>{
+  safeRank.rows.forEach((r,i)=>{
     html += '<tr>' + [`${i+1}`, r.id, escapeHtml(r.nama_lokasi), fmt2(r.skorA),fmt2(r.skorB),fmt2(r.skorLokasi),fmt2(r.skorDurasi),fmt2(r.skorPaparan),fmt2(r.skorRisiko),fmt2(r.skorRentan),fmt2(r.m1),fmt2(r.m2),fmt2(r.s)].map(v=>`<td>${v}</td>`).join('') + '</tr>';
   });
   html += '</tbody>';
   $('rankTable').innerHTML = html;
+  const info = $('rankInfo');
+  if (info) info.textContent = `Tie-break: S desc, M1 desc, ID asc. Comparisons=${safeRank.comparisons}, swaps=${safeRank.swaps} (Selection Sort manual JS).`;
   const excl = rows.filter(r=>r.status!=='VALID');
   if (excl.length>0) {
     $('rankTable').insertAdjacentHTML('afterend', `<p class="muted small">Dikeluarkan dari ranking: ${excl.map(r=>`ID ${r.id} (${r.status}: ${escapeHtml(r.alasan)})`).join(' | ')}</p>`);
